@@ -1,0 +1,8 @@
+body{
+    /* background-color: RED; */
+}
+#firstitem{
+    float: left;
+    background-color: green;
+    width:50%;
+}

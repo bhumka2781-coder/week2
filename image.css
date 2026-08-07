@@ -1,0 +1,12 @@
+body{
+    background-image: url(lake.jpg);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+
+}
+p{
+    color:white;
+    font-family:Courier New;
+    font-size: x-large;
+}

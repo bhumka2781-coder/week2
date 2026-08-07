@@ -1,0 +1,9 @@
+#firstitem{
+    background-color: red;
+    text-decoration: underline;
+    border:3px solid black;
+    font: size 5px;
+}
+.listitem{
+    background-color: green;
+}

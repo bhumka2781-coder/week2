@@ -1,0 +1,71 @@
+
+/* This is transform method: translate */
+/* /* div{
+    width:150px;
+    height:100;
+    background-color:coral;
+    border:2px solid black;
+    transform:translate(50px,100px);
+} */
+/* This is transform method: rotate*/
+/* div{
+    width:150px;
+    height:100;
+    background-color:coral;
+    border:2px solid black;
+    transform:rotate(30deg);
+} */
+
+/* This is transform method:scale*/
+
+/* div{
+    width:150px;
+    height:100;
+    background-color:coral;
+    border:2px solid black;
+    transform:scale(2,3);
+} */
+
+/* This is transform method:skewX */
+/* div{
+    width:150px;
+    height:100;
+    background-color:coral;
+    border:2px solid black;
+}
+#myDiv{
+    transform:skewX(30deg);
+} */
+
+/* This is transform method:skewY */
+
+/* div{
+    width:150px;
+    height:100;
+    background-color:coral;
+    border:2px solid black;
+}
+#myDiv{
+    transform:skewY(30deg);
+} */
+/* 
+This is 3D transform nethod */
+
+div{
+    width:150px;
+    height:100px;
+    background-color:coral;
+    border:2px solid black;
+}
+ /* #myDiv{
+    transform:rotateX(150deg);
+ } */
+
+/* #myDiv{
+    transform:rotateY(150deg);
+} */
+
+#myDiv{
+    Transform:rorateZ(90deg);
+}
+
