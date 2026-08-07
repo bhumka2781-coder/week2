@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claybrook Zoo — Northwest England</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --moss: #3d5a3e;
+    --sage: #7a9e7e;
+    --cream: #f5f0e8;
+    --warm: #e8dcc8;
+    --gold: #c9933a;
+    --amber: #e8a84a;
+    --terracotta: #c4623a;
+    --sand: #d4b896;
+    --white: #fdfaf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--forest);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(26,46,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,147,58,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--amber);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--warm); font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--amber); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(180deg, rgba(26,46,26,0.65) 0%, rgba(26,46,26,0.3) 50%, rgba(26,46,26,0.8) 100%),
+      url('https://images.unsplash.com/photo-1516934024742-b461fba47600?w=1600&q=80') center/cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(201,147,58,0.5);
+    padding: 0.4rem 1.2rem; border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em { color: var(--amber); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(245,240,232,0.85);
+    max-width: 520px; line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+    padding: 1rem 2.5rem; border: none; border-radius: 2px;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 1rem 2.5rem; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 2px;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,240,232,0.6); font-size: 0.75rem; letter-spacing: 0.1em;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(201,147,58,0.8), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ---- STATS BAR ---- */
+  .stats-bar {
+    background: var(--forest);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 3px solid var(--gold);
+  }
+  .stat-item {
+    padding: 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(201,147,58,0.1); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--amber);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--sand); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { color: var(--terracotta); font-style: italic; }
+  .section-lead {
+    font-size: 1.05rem; color: #4a5a4a; line-height: 1.75;
+    max-width: 600px;
+  }
+
+  /* ---- ANIMALS ---- */
+  #animals { background: var(--white); }
+  .animals-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 4rem;
+  }
+  .habitat-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tab-btn {
+    padding: 0.5rem 1.2rem; border: 1.5px solid var(--sage);
+    background: transparent; color: var(--moss);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--forest); border-color: var(--forest); color: var(--amber);
+  }
+  .animal-cards { display: grid; gap: 1rem; }
+  .animal-card {
+    background: var(--cream); border-radius: 4px;
+    padding: 1.5rem; display: flex; gap: 1.2rem; align-items: center;
+    border-left: 4px solid var(--sage);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .animal-card:hover { transform: translateX(4px); border-color: var(--gold); box-shadow: 4px 0 16px rgba(201,147,58,0.12); }
+  .animal-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .animal-info h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--forest); }
+  .animal-info p { font-size: 0.8rem; color: #6a7a6a; margin-top: 0.2rem; }
+  .animal-tag {
+    margin-left: auto; padding: 0.25rem 0.7rem; border-radius: 2px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--forest); color: var(--amber); flex-shrink: 0;
+  }
+
+  .animal-detail-panel {
+    background: var(--forest);
+    border-radius: 4px; padding: 2.5rem;
+    position: sticky; top: 100px;
+    color: var(--cream);
+  }
+  .adp-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+  .adp-icon { font-size: 3.5rem; }
+  .adp-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--amber); }
+  .adp-scientific { font-size: 0.85rem; color: var(--sand); font-style: italic; }
+  .adp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .adp-field { background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 3px; }
+  .adp-field-label { font-size: 0.7rem; color: var(--sage); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .adp-field-value { font-size: 0.95rem; font-weight: 500; color: var(--cream); }
+  .adp-badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .adp-badge {
+    padding: 0.3rem 0.8rem; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 600;
+    background: rgba(201,147,58,0.2); color: var(--amber);
+    border: 1px solid rgba(201,147,58,0.3);
+  }
+
+  /* ---- SEARCH ---- */
+  #search { background: var(--cream); }
+  .search-box-wrap {
+    display: flex; gap: 1rem; margin: 3rem 0 2rem;
+    max-width: 700px;
+  }
+  .search-input {
+    flex: 1; padding: 1rem 1.5rem;
+    border: 2px solid var(--sand); border-radius: 2px;
+    font-size: 1rem; font-family: 'DM Sans', sans-serif;
+    background: var(--white); color: var(--forest);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .search-btn {
+    padding: 1rem 2rem; background: var(--forest); color: var(--amber);
+    border: none; border-radius: 2px; font-size: 0.9rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; text-transform: uppercase;
+    letter-spacing: 0.06em; transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--moss); }
+  .filter-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-chip {
+    padding: 0.4rem 1rem; border: 1.5px solid var(--sage);
+    background: transparent; color: var(--moss);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; border-radius: 100px; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-chip.active, .filter-chip:hover {
+    background: var(--moss); border-color: var(--moss); color: var(--white);
+  }
+  .search-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .result-card {
+    background: var(--white); border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .result-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,46,26,0.12); }
+  .result-img {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--forest), var(--moss));
+  }
+  .result-body { padding: 1.2rem; }
+  .result-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--forest); }
+  .result-species { font-size: 0.8rem; color: #7a8a7a; font-style: italic; margin-top: 0.15rem; }
+  .result-meta { display: flex; justify-content: space-between; margin-top: 0.75rem; }
+  .result-habitat {
+    font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 2px;
+    background: var(--cream); color: var(--moss); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .result-id { font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+
+  /* ---- SPONSORSHIP ---- */
+  #sponsorship {
+    background: var(--forest);
+    color: var(--cream);
+  }
+  #sponsorship .section-title { color: var(--white); }
+  #sponsorship .section-lead { color: var(--sand); max-width: 550px; }
+  .sponsor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .sponsor-card {
+    border: 1px solid rgba(201,147,58,0.25);
+    border-radius: 4px; padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .sponsor-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+  .sponsor-card.featured {
+    border-color: var(--gold); background: rgba(201,147,58,0.08);
+  }
+  .sponsor-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: var(--white);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem; border-radius: 2px; text-transform: uppercase;
+  }
+  .sponsor-tier { font-size: 0.75rem; color: var(--sage); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .sponsor-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  .sponsor-amount span { font-size: 1rem; color: var(--sand); font-weight: 400; }
+  .sponsor-perks { list-style: none; display: grid; gap: 0.6rem; }
+  .sponsor-perks li {
+    font-size: 0.88rem; color: var(--cream); display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .sponsor-perks li::before { content: "✓"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+  .sponsor-btn {
+    display: block; margin-top: 2rem;
+    text-align: center; padding: 0.85rem;
+    background: transparent; border: 1.5px solid rgba(201,147,58,0.5);
+    color: var(--amber); font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .sponsor-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+  .sponsor-card.featured .sponsor-btn { background: var(--gold); border-color: var(--gold); color: var(--white); }
+
+  /* ---- VISIT ---- */
+  #visit { background: var(--warm); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3.5rem; align-items: start; }
+  .info-block { margin-bottom: 2.5rem; }
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--forest);
+    margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+  .hours-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 0.9rem; }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: #5a6a5a; font-weight: 500; }
+  .hours-time { color: var(--forest); font-weight: 600; }
+  .ticket-card {
+    background: var(--white); border-radius: 4px; padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.75rem;
+    transition: box-shadow 0.2s;
+  }
+  .ticket-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .ticket-type { font-weight: 600; color: var(--forest); }
+  .ticket-desc { font-size: 0.8rem; color: #7a8a7a; margin-top: 0.2rem; }
+  .ticket-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--gold);
+  }
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--forest), var(--moss));
+    border-radius: 4px; height: 300px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--cream); gap: 1rem;
+  }
+  .map-placeholder .map-icon { font-size: 3rem; }
+  .map-placeholder p { font-size: 0.9rem; opacity: 0.7; }
+  .map-placeholder a {
+    color: var(--amber); font-weight: 600; text-decoration: none;
+    border: 1px solid var(--amber); padding: 0.5rem 1.2rem; border-radius: 2px; font-size: 0.85rem;
+  }
+
+  /* ---- FEEDBACK ---- */
+  #feedback { background: var(--white); }
+  .feedback-wrap { max-width: 700px; margin-top: 3rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--moss); margin-bottom: 0.5rem; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 0.9rem 1.2rem;
+    border: 2px solid var(--warm); border-radius: 2px;
+    font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    background: var(--white); color: var(--forest);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .star-row { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
+  .star {
+    font-size: 1.8rem; cursor: pointer;
+    color: var(--sand); transition: color 0.15s; filter: grayscale(0.4);
+  }
+  .star.active, .star:hover { color: var(--amber); filter: none; }
+  .form-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    background: var(--forest); color: var(--amber);
+    padding: 1rem 3rem; border: none; border-radius: 2px;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--moss); }
+  .feedback-success {
+    display: none; background: #eafaf0; border: 2px solid #4caf50;
+    border-radius: 4px; padding: 1.5rem;
+    color: #2a6a3a; font-weight: 600; font-size: 1rem;
+    text-align: center; margin-top: 1rem;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--forest);
+    border-top: 3px solid var(--gold);
+    padding: 4rem;
+    color: var(--sand);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900; color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .footer-tagline { font-size: 0.9rem; line-height: 1.7; opacity: 0.7; max-width: 300px; }
+  .footer-col h4 {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: grid; gap: 0.6rem; }
+  .footer-col ul a { color: var(--sand); font-size: 0.88rem; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--amber); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; opacity: 0.5;
+  }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(26,46,26,0.85); z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 6px;
+    max-width: 600px; width: 90%;
+    max-height: 80vh; overflow-y: auto;
+    padding: 2.5rem; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; color: #7a8a7a; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--terracotta); }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--forest); margin-bottom: 0.5rem; }
+  .modal-sub { font-size: 0.85rem; color: #7a8a7a; font-style: italic; margin-bottom: 2rem; }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .modal-field { background: var(--cream); padding: 1rem; border-radius: 3px; }
+  .modal-field-label { font-size: 0.7rem; color: var(--sage); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .modal-field-value { font-size: 0.95rem; font-weight: 600; color: var(--forest); }
+  .modal-section-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss); margin: 1.5rem 0 0.8rem; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .modal-tag {
+    font-size: 0.75rem; padding: 0.25rem 0.7rem;
+    background: var(--cream); color: var(--moss); border-radius: 2px;
+    border: 1px solid var(--sand); font-weight: 500;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.6; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.15); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 2rem; }
+    .animals-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .sponsor-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .visit-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .form-grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Claybrook<span>Zoo</span></div>
+  <ul class="nav-links">
+    <li><a href="#animals">Animals</a></li>
+    <li><a href="#search">Search</a></li>
+    <li><a href="#sponsorship">Sponsor</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+  <a href="#visit" class="nav-cta">Plan Visit</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Est. 1965 · Northwest England</div>
+  <h1 class="hero-title">Where <em>Wild</em><br>Wonders Live</h1>
+  <p class="hero-sub">Claybrook Zoo — a family-oriented sanctuary home to hundreds of species, dedicated to education, conservation, and unforgettable encounters.</p>
+  <div class="hero-buttons">
+    <a href="#animals" class="btn-primary">Explore Animals</a>
+    <a href="#sponsorship" class="btn-outline">Sponsor an Animal</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">400+</div>
+    <div class="stat-label">Animals in Residence</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">60</div>
+    <div class="stat-label">Years of Wonder</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Distinct Habitats</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">120+</div>
+    <div class="stat-label">Species</div>
+  </div>
+</div>
+
+<!-- ANIMALS -->
+<section id="animals">
+  <div class="section-tag">Our Residents</div>
+  <h2 class="section-title">Meet the <em>Animals</em></h2>
+  <p class="section-lead">From soaring birds of the aviary to deep-sea fish in the aquarium — every creature has a story. Click any animal to explore its full record.</p>
+
+  <div class="animals-layout">
+    <div>
+      <div class="habitat-tabs">
+        <button class="tab-btn active" onclick="filterHabitat('all', this)">All</button>
+        <button class="tab-btn" onclick="filterHabitat('Aviary', this)">🦅 Aviary</button>
+        <button class="tab-btn" onclick="filterHabitat('Hothouse', this)">🦎 Hothouse</button>
+        <button class="tab-btn" onclick="filterHabitat('Aquarium', this)">🐟 Aquarium</button>
+        <button class="tab-btn" onclick="filterHabitat('Cages', this)">🦁 Cages</button>
+      </div>
+      <div class="animal-cards" id="animalList"></div>
+    </div>
+    <div>
+      <div class="animal-detail-panel" id="detailPanel">
+        <div class="adp-header">
+          <div class="adp-icon" id="dpIcon">🐾</div>
+          <div>
+            <div class="adp-title" id="dpName">Select an Animal</div>
+            <div class="adp-scientific" id="dpScientific">Click any card to see full records</div>
+          </div>
+        </div>
+        <div class="adp-grid" id="dpGrid">
+          <div class="adp-field"><div class="adp-field-label">Habitat</div><div class="adp-field-value" id="dpHabitat">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Gender</div><div class="adp-field-value" id="dpGender">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Date of Birth</div><div class="adp-field-value" id="dpDob">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Avg. Lifespan</div><div class="adp-field-value" id="dpLifespan">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Natural Habitat</div><div class="adp-field-value" id="dpNatural">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Diet</div><div class="adp-field-value" id="dpDiet">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Weight</div><div class="adp-field-value" id="dpWeight">—</div></div>
+          <div class="adp-field"><div class="adp-field-label">Animal ID</div><div class="adp-field-value" id="dpId">—</div></div>
+        </div>
+        <div class="adp-badge-row" id="dpBadges"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section id="search">
+  <div class="section-tag">Animal Database</div>
+  <h2 class="section-title">Search & <em>Discover</em></h2>
+  <p class="section-lead">Use our records system to find animals by name, species, habitat, or classification.</p>
+  <div class="search-box-wrap">
+    <input class="search-input" type="text" id="searchInput" placeholder="Search by name, species, or habitat…" oninput="runSearch()">
+    <button class="search-btn" onclick="runSearch()">Search</button>
+  </div>
+  <div class="filter-row">
+    <button class="filter-chip active" onclick="setFilter('all', this)">All Types</button>
+    <button class="filter-chip" onclick="setFilter('Bird', this)">Birds</button>
+    <button class="filter-chip" onclick="setFilter('Reptile', this)">Reptiles</button>
+    <button class="filter-chip" onclick="setFilter('Fish', this)">Fish</button>
+    <button class="filter-chip" onclick="setFilter('Mammal', this)">Mammals</button>
+    <button class="filter-chip" onclick="setFilter('Amphibian', this)">Amphibians</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</section>
+
+<!-- SPONSORSHIP -->
+<section id="sponsorship">
+  <div class="section-tag">Support Conservation</div>
+  <h2 class="section-title">Sponsor <em>An Animal</em></h2>
+  <p class="section-lead">Your support directly funds the care, feeding, and wellbeing of our animals. Choose a tier that works for you — personal or corporate sponsorships available.</p>
+  <div class="sponsor-grid">
+    <div class="sponsor-card">
+      <div class="sponsor-tier">Bronze</div>
+      <div class="sponsor-amount">£25 <span>/ year</span></div>
+      <ul class="sponsor-perks">
+        <li>Adoption certificate with animal photo</li>
+        <li>Name on sponsor board</li>
+        <li>Annual zoo newsletter</li>
+        <li>10% off gift shop</li>
+      </ul>
+      <button class="sponsor-btn" onclick="openSponsorForm('Bronze')">Sponsor Now</button>
+    </div>
+    <div class="sponsor-card featured">
+      <div class="sponsor-badge">Most Popular</div>
+      <div class="sponsor-tier">Silver</div>
+      <div class="sponsor-amount">£75 <span>/ year</span></div>
+      <ul class="sponsor-perks">
+        <li>Everything in Bronze</li>
+        <li>2 free annual passes</li>
+        <li>Behind-the-scenes keeper visit</li>
+        <li>Quarterly progress updates</li>
+        <li>Personalised keeper report</li>
+      </ul>
+      <button class="sponsor-btn" onclick="openSponsorForm('Silver')">Sponsor Now</button>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-tier">Gold — Corporate</div>
+      <div class="sponsor-amount">£250 <span>/ year</span></div>
+      <ul class="sponsor-perks">
+        <li>Everything in Silver</li>
+        <li>Company logo on zoo website</li>
+        <li>6 free annual passes</li>
+        <li>Private event access</li>
+        <li>Dedicated media coverage</li>
+        <li>Monthly keeper video updates</li>
+      </ul>
+      <button class="sponsor-btn" onclick="openSponsorForm('Gold Corporate')">Sponsor Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-tag">Plan Your Visit</div>
+  <h2 class="section-title">Come & <em>Explore</em></h2>
+  <p class="section-lead">Claybrook Zoo is open year-round with special events for families, schools, and group bookings.</p>
+
+  <div class="visit-grid">
+    <div>
+      <div class="info-block">
+        <h3>Opening Hours</h3>
+        <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00am – 5:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">8:30am – 6:00pm</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">9:00am – 5:30pm</span></div>
+        <div class="hours-row"><span class="hours-day">Bank Holidays</span><span class="hours-time">10:00am – 4:00pm</span></div>
+      </div>
+      <div class="info-block">
+        <h3>Admission Prices</h3>
+        <div class="ticket-card">
+          <div><div class="ticket-type">Adult</div><div class="ticket-desc">Ages 16+</div></div>
+          <div class="ticket-price">£18</div>
+        </div>
+        <div class="ticket-card">
+          <div><div class="ticket-type">Child</div><div class="ticket-desc">Ages 3–15</div></div>
+          <div class="ticket-price">£12</div>
+        </div>
+        <div class="ticket-card">
+          <div><div class="ticket-type">Under 3</div><div class="ticket-desc">Free entry</div></div>
+          <div class="ticket-price">£0</div>
+        </div>
+        <div class="ticket-card">
+          <div><div class="ticket-type">Family (2+2)</div><div class="ticket-desc">2 adults + 2 children</div></div>
+          <div class="ticket-price">£50</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="info-block">
+        <h3>Location</h3>
+        <div class="map-placeholder">
+          <div class="map-icon">📍</div>
+          <p><strong>Claybrook Zoo</strong><br>Northwest England</p>
+          <a href="https://maps.google.com" target="_blank">Get Directions →</a>
+        </div>
+        <p style="margin-top:1rem; font-size:0.9rem; color:#5a6a5a; line-height:1.7">
+          We are easily accessible by public transport and offer ample free parking on site. Coach and group bookings welcome — please contact us in advance.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="section-tag">Visitor Voices</div>
+  <h2 class="section-title">Share Your <em>Experience</em></h2>
+  <p class="section-lead">We value every visitor's feedback. Help us improve and let us know what you loved.</p>
+  <div class="feedback-wrap">
+    <div class="form-group">
+      <label class="form-label">Overall Rating</label>
+      <div class="star-row" id="starRow">
+        <span class="star" data-v="1" onclick="setRating(1)">★</span>
+        <span class="star" data-v="2" onclick="setRating(2)">★</span>
+        <span class="star" data-v="3" onclick="setRating(3)">★</span>
+        <span class="star" data-v="4" onclick="setRating(4)">★</span>
+        <span class="star" data-v="5" onclick="setRating(5)">★</span>
+      </div>
+    </div>
+    <div class="form-grid2">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="e.g. Jane Smith" id="fbName">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Visit Date</label>
+        <input class="form-input" type="date" id="fbDate">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Visit Type</label>
+      <select class="form-select" id="fbType">
+        <option value="">Select visit type</option>
+        <option>Family Visit</option>
+        <option>School Trip</option>
+        <option>Corporate Group</option>
+        <option>Solo Visit</option>
+        <option>Couples Visit</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your Comments</label>
+      <textarea class="form-textarea" placeholder="Tell us about your visit — highlights, suggestions, favourite animals…" id="fbComment"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitFeedback()">Submit Feedback</button>
+    <div class="feedback-success" id="fbSuccess">
+      🎉 Thank you for your feedback! We'll use your insights to keep improving Claybrook Zoo.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Claybrook Zoo</div>
+      <p class="footer-tagline">A family-oriented zoo with a long history of supporting educational initiatives. Established 1965, Northwest England.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#animals">Our Animals</a></li>
+        <li><a href="#search">Animal Search</a></li>
+        <li><a href="#visit">Plan a Visit</a></li>
+        <li><a href="#sponsorship">Sponsorship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Conservation</a></li>
+        <li><a href="#">Education</a></li>
+        <li><a href="#">News & Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">info@claybrookzoo.co.uk</a></li>
+        <li><a href="#">+44 1234 567890</a></li>
+        <li><a href="#">Group Bookings</a></li>
+        <li><a href="#">Media Enquiries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Claybrook Zoo. All rights reserved.</span>
+    <span>Zoo Manager: Matthew Jones</span>
+  </div>
+</footer>
+
+<!-- SPONSOR MODAL -->
+<div class="modal-overlay" id="sponsorModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sponsorModal')">✕</button>
+    <div class="modal-title">Sponsor an Animal</div>
+    <div class="modal-sub" id="sponsorTierLabel">Tier: Silver</div>
+    <div class="form-group" style="margin-top:1rem">
+      <label class="form-label">Select an Animal to Sponsor</label>
+      <select class="form-select" id="sponsorAnimal"></select>
+    </div>
+    <div class="form-grid2">
+      <div class="form-group"><label class="form-label">Your Name / Company</label><input class="form-input" type="text" placeholder="Name or business"></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="email@example.com"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Message (optional)</label>
+      <textarea class="form-textarea" placeholder="Any message for the dedication board…" style="min-height:80px"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitSponsor()" style="width:100%">Complete Sponsorship</button>
+    <div class="feedback-success" id="sponsorSuccess">🦁 Thank you! Your sponsorship helps care for our amazing animals.</div>
+  </div>
+</div>
+
+<!-- ANIMAL DETAIL MODAL (mobile) -->
+<div class="modal-overlay" id="animalModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('animalModal')">✕</button>
+    <div style="font-size:3rem;margin-bottom:1rem" id="mIcon"></div>
+    <div class="modal-title" id="mName"></div>
+    <div class="modal-sub" id="mSci"></div>
+    <div class="modal-grid" id="mGrid"></div>
+    <div class="modal-section-title">Special Characteristics</div>
+    <div class="modal-tags" id="mTags"></div>
+  </div>
+</div>
+
+<script>
+// ---- DATA ----
+const animals = [
+  { id:'AV001', name:'Stella', species:'Bald Eagle', icon:'🦅', habitat:'Aviary', type:'Bird', gender:'Female', dob:'12 Mar 2018', lifespan:'20 yrs', natural:'North America', diet:'Carnivore', weight:'5.4 kg', height:'90 cm', wingSpan:'2.1 m', nestMethod:'Platform nest', clutch:2, flightCapable:true, plumage:'White/Brown', tags:['Flight Capable','Protected Species','Nest Builder'] },
+  { id:'AV002', name:'Percy', species:'African Grey Parrot', icon:'🦜', habitat:'Aviary', type:'Bird', gender:'Male', dob:'5 Jul 2019', lifespan:'50 yrs', natural:'Central Africa', diet:'Frugivore', weight:'0.5 kg', height:'33 cm', wingSpan:'52 cm', nestMethod:'Cavity nest', clutch:4, flightCapable:true, plumage:'Grey/Red', tags:['Highly Intelligent','Mimic','CITES Appendix II'] },
+  { id:'AV003', name:'Mango', species:'Toucan', icon:'🐦', habitat:'Aviary', type:'Bird', gender:'Male', dob:'22 Jan 2021', lifespan:'20 yrs', natural:'South America', diet:'Frugivore', weight:'0.6 kg', height:'55 cm', wingSpan:'50 cm', nestMethod:'Tree cavity', clutch:3, flightCapable:true, plumage:'Multi-coloured', tags:['Tropical','Rainforest Species'] },
+  { id:'HH001', name:'Rex', species:'Komodo Dragon', icon:'🦎', habitat:'Hothouse', type:'Reptile', gender:'Male', dob:'1 Jan 2015', lifespan:'30 yrs', natural:'Indonesia', diet:'Carnivore', weight:'70 kg', height:'30 cm', repType:'Egg Layer', clutchSize:20, tags:['Venomous','Endangered','Largest Lizard'] },
+  { id:'HH002', name:'Goldie', species:'Burmese Python', icon:'🐍', habitat:'Hothouse', type:'Reptile', gender:'Female', dob:'14 Jun 2017', lifespan:'25 yrs', natural:'Southeast Asia', diet:'Carnivore', weight:'60 kg', height:'N/A', repType:'Egg Layer', clutchSize:50, tags:['Constrictor','Invasive Species','Albino Morph'] },
+  { id:'HH003', name:'Blaze', species:'Red-Eyed Tree Frog', icon:'🐸', habitat:'Hothouse', type:'Amphibian', gender:'Male', dob:'8 Sep 2022', lifespan:'5 yrs', natural:'Central America', diet:'Insectivore', weight:'0.01 kg', height:'7 cm', repType:'Egg Layer', clutchSize:40, tags:['Nocturnal','Arboreal','Vibrant Colours'] },
+  { id:'AQ001', name:'Nemo', species:'Clownfish', icon:'🐠', habitat:'Aquarium', type:'Fish', gender:'Male', dob:'Unknown', lifespan:'10 yrs', natural:'Pacific Ocean', diet:'Omnivore', weight:'0.025 kg', height:'9 cm', waterType:'Salt', bodyTemp:'26°C', colourVariants:'Orange/White', tags:['Reef Fish','Symbiotic','Tropical'] },
+  { id:'AQ002', name:'Spike', species:'Lionfish', icon:'🐡', habitat:'Aquarium', type:'Fish', gender:'Male', dob:'Unknown', lifespan:'15 yrs', natural:'Indo-Pacific', diet:'Carnivore', weight:'0.4 kg', height:'35 cm', waterType:'Salt', bodyTemp:'25°C', colourVariants:'Red/White', tags:['Venomous Spines','Invasive Species','Ambush Predator'] },
+  { id:'AQ003', name:'Blue', species:'Blue Tang', icon:'🫐', habitat:'Aquarium', type:'Fish', gender:'Female', dob:'Unknown', lifespan:'20 yrs', natural:'Indo-Pacific', diet:'Herbivore', weight:'0.3 kg', height:'25 cm', waterType:'Salt', bodyTemp:'26°C', colourVariants:'Blue/Yellow', tags:['Reef Fish','Surgeonfish'] },
+  { id:'CG001', name:'Kesi', species:'African Lion', icon:'🦁', habitat:'Cages', type:'Mammal', gender:'Female', dob:'3 Aug 2016', lifespan:'16 yrs', natural:'Sub-Saharan Africa', diet:'Carnivore', weight:'130 kg', height:'1.2 m', gestation:'110 days', mammalCat:'Eutheria', bodyTemp:'38.6°C', tags:['Apex Predator','Vulnerable','Social'] },
+  { id:'CG002', name:'Bruno', species:'Brown Bear', icon:'🐻', habitat:'Cages', type:'Mammal', gender:'Male', dob:'14 Dec 2014', lifespan:'25 yrs', natural:'Europe / N. America', diet:'Omnivore', weight:'250 kg', height:'2.1 m', gestation:'220 days', mammalCat:'Eutheria', bodyTemp:'38.0°C', tags:['Hibernate','Omnivore','Symbol of Wilderness'] },
+  { id:'CG003', name:'Zara', species:'Red Panda', icon:'🐼', habitat:'Cages', type:'Mammal', gender:'Female', dob:'19 Apr 2020', lifespan:'14 yrs', natural:'Himalayas', diet:'Herbivore', weight:'5.5 kg', height:'63 cm', gestation:'134 days', mammalCat:'Eutheria', bodyTemp:'37.5°C', tags:['Endangered','Arboreal','Bamboo Diet'] },
+];
+
+let selectedHabitat = 'all';
+let searchFilter = 'all';
+let currentRating = 0;
+
+// ---- RENDER ANIMAL LIST ----
+function renderAnimals() {
+  const list = document.getElementById('animalList');
+  const filtered = selectedHabitat === 'all' ? animals : animals.filter(a => a.habitat === selectedHabitat);
+  list.innerHTML = filtered.map(a => `
+    <div class="animal-card" onclick="selectAnimal('${a.id}')">
+      <div class="animal-icon">${a.icon}</div>
+      <div class="animal-info">
+        <h3>${a.name} — ${a.species}</h3>
+        <p>${a.type} · ${a.natural}</p>
+      </div>
+      <div class="animal-tag">${a.id}</div>
+    </div>`).join('');
+}
+
+function filterHabitat(h, el) {
+  selectedHabitat = h;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderAnimals();
+}
+
+function selectAnimal(id) {
+  const a = animals.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('dpIcon').textContent = a.icon;
+  document.getElementById('dpName').textContent = `${a.name}`;
+  document.getElementById('dpScientific').textContent = a.species + ' · ' + a.type;
+  document.getElementById('dpHabitat').textContent = a.habitat;
+  document.getElementById('dpGender').textContent = a.gender;
+  document.getElementById('dpDob').textContent = a.dob;
+  document.getElementById('dpLifespan').textContent = a.lifespan;
+  document.getElementById('dpNatural').textContent = a.natural;
+  document.getElementById('dpDiet').textContent = a.diet;
+  document.getElementById('dpWeight').textContent = a.weight;
+  document.getElementById('dpId').textContent = a.id;
+  document.getElementById('dpBadges').innerHTML = a.tags.map(t => `<span class="adp-badge">${t}</span>`).join('');
+}
+
+// ---- SEARCH ----
+function renderSearch(list) {
+  document.getElementById('searchResults').innerHTML = list.map(a => `
+    <div class="result-card" onclick="openAnimalModal('${a.id}')">
+      <div class="result-img">${a.icon}</div>
+      <div class="result-body">
+        <div class="result-name">${a.name}</div>
+        <div class="result-species">${a.species}</div>
+        <div class="result-meta">
+          <span class="result-habitat">${a.habitat}</span>
+          <span class="result-id">${a.id}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function runSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let res = animals;
+  if (searchFilter !== 'all') res = res.filter(a => a.type === searchFilter);
+  if (q) res = res.filter(a =>
+    a.name.toLowerCase().includes(q) ||
+    a.species.toLowerCase().includes(q) ||
+    a.habitat.toLowerCase().includes(q) ||
+    a.type.toLowerCase().includes(q) ||
+    a.id.toLowerCase().includes(q)
+  );
+  renderSearch(res);
+}
+
+function setFilter(f, el) {
+  searchFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  runSearch();
+}
+
+// ---- ANIMAL MODAL ----
+function openAnimalModal(id) {
+  const a = animals.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('mIcon').textContent = a.icon;
+  document.getElementById('mName').textContent = `${a.name}`;
+  document.getElementById('mSci').textContent = `${a.species} · ${a.id}`;
+  document.getElementById('mGrid').innerHTML = `
+    <div class="modal-field"><div class="modal-field-label">Habitat</div><div class="modal-field-value">${a.habitat}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Gender</div><div class="modal-field-value">${a.gender}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Date of Birth</div><div class="modal-field-value">${a.dob}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Lifespan</div><div class="modal-field-value">${a.lifespan}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Natural Habitat</div><div class="modal-field-value">${a.natural}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Diet</div><div class="modal-field-value">${a.diet}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Weight</div><div class="modal-field-value">${a.weight}</div></div>
+    <div class="modal-field"><div class="modal-field-label">Height</div><div class="modal-field-value">${a.height || 'N/A'}</div></div>
+  `;
+  document.getElementById('mTags').innerHTML = a.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('animalModal').classList.add('open');
+}
+
+// ---- SPONSOR ----
+function openSponsorForm(tier) {
+  document.getElementById('sponsorTierLabel').textContent = 'Tier: ' + tier;
+  const sel = document.getElementById('sponsorAnimal');
+  sel.innerHTML = animals.map(a => `<option value="${a.id}">${a.name} (${a.species}) — ${a.id}</option>`).join('');
+  document.getElementById('sponsorSuccess').style.display = 'none';
+  document.getElementById('sponsorModal').classList.add('open');
+}
+
+function submitSponsor() {
+  document.getElementById('sponsorSuccess').style.display = 'block';
+  setTimeout(() => closeModal('sponsorModal'), 2500);
+}
+
+// ---- FEEDBACK ----
+function setRating(v) {
+  currentRating = v;
+  document.querySelectorAll('.star').forEach(s => {
+    s.classList.toggle('active', parseInt(s.dataset.v) <= v);
+  });
+}
+
+function submitFeedback() {
+  if (!currentRating) { alert('Please select a star rating!'); return; }
+  document.getElementById('fbSuccess').style.display = 'block';
+  setTimeout(() => { document.getElementById('fbSuccess').style.display = 'none'; }, 4000);
+}
+
+// ---- MODAL UTILS ----
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ---- INIT ----
+renderAnimals();
+renderSearch(animals);
+selectAnimal('CG001');
+</script>
+</body>
+</html>
